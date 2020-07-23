@@ -1,5 +1,5 @@
 # BuzFramework dökümantasyonu
-## BuzHelperGlobal
+## [BuzHelperGlobal](https://github.com/BirlesikuzmanlarIT/BuzFrameworkXpp/wiki/Global)
 ### mthNameTR
 Find Turkish month name
 ### refreshCallerDatasource
