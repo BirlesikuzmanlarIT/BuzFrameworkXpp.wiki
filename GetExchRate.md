@@ -1,6 +1,7 @@
 ```C#
-public static ExchRate getExchRate(CurrencyCode _currencyCode, 
-		TransDate _transDate = systemDateGet(), 
+public static ExchRate getExchRate(CurrencyCode _fromCurrencyCode, 
+        TransDate _transDate = systemDateGet(),
+		CurrencyCode _toCurrencyCode = Ledger::find(Ledger::current()).AccountingCurrency,
 		ExchangeRateTypeId _exchangeRateTypeId = Ledger::find(Ledger::current()).DefaultExchangeRateType)
     {
         ExchangeRate     exchangeRate;
@@ -8,14 +9,10 @@ public static ExchRate getExchRate(CurrencyCode _currencyCode,
         ExchangeRateCurrencyPair exchangeRateCurrencyPair;
         real             exchRate;
 
-        CurrencyCode fromCurrency  = _currencyCode;
-        CurrencyCode toCurrency    = Ledger::find(Ledger::current()).AccountingCurrency ;
-
-
         select firstonly RecId from exchangeRateCurrencyPair
                 where exchangeRateCurrencyPair.ExchangeRateType == _exchangeRateTypeId
-                &&  exchangeRateCurrencyPair.FromCurrencyCode == fromCurrency
-                &&  exchangeRateCurrencyPair.ToCurrencyCode   == toCurrency;
+                &&  exchangeRateCurrencyPair.FromCurrencyCode == _fromCurrencyCode
+                &&  exchangeRateCurrencyPair.ToCurrencyCode   == _toCurrencyCode;
 
         if( exchangeRateCurrencyPair.RecId )
         {
